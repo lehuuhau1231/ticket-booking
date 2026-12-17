@@ -1,10 +1,10 @@
 package com.lhh.ticket_booking.presentation.controller;
 
-import com.lhh.ticket_booking.application.dto.LoginCommand;
-import com.lhh.ticket_booking.application.dto.LoginResult;
-import com.lhh.ticket_booking.application.dto.RegisterUserCommand;
-import com.lhh.ticket_booking.application.port.in.LoginUseCase;
-import com.lhh.ticket_booking.application.port.in.RegisterUserUseCase;
+import com.lhh.ticket_booking.application.dto.command.LoginCommand;
+import com.lhh.ticket_booking.application.dto.result.LoginResult;
+import com.lhh.ticket_booking.application.dto.command.RegisterUserCommand;
+import com.lhh.ticket_booking.application.usecase.user.LoginUseCase;
+import com.lhh.ticket_booking.application.usecase.user.RegisterUserUseCase;
 import com.lhh.ticket_booking.presentation.dto.ApiResponse;
 import com.lhh.ticket_booking.presentation.dto.request.AuthRequest;
 import com.lhh.ticket_booking.presentation.mapper.AuthMapper;

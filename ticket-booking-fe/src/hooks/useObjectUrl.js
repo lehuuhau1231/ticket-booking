@@ -1,0 +1,17 @@
+import { useEffect, useState } from "react";
+
+export const useObjectUrl = (file) => {
+  const [url, setUrl] = useState(null);
+
+  useEffect(() => {
+    if (!file) {
+      setUrl(null);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    setUrl(objectUrl);
+  }, [file]);
+
+  return url;
+};

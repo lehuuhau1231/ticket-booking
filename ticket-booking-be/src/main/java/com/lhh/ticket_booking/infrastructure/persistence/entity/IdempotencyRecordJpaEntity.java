@@ -13,6 +13,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
 
@@ -20,7 +21,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(
     name = "idempotency_records",
@@ -30,10 +31,6 @@ import java.time.LocalDateTime;
     }
 )
 public class IdempotencyRecordJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
-
     @Column(name = "idempotency_key", nullable = false, unique = true, length = 120)
     private String idempotencyKey;
 

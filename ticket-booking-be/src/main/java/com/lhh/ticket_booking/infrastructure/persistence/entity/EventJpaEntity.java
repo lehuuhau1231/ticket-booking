@@ -8,28 +8,28 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(name = "events")
 public class EventJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "city_id")
     private CityJpaEntity city;
 
-    @OneToMany(mappedBy = "event")
-    private List<ShowtimeJpaEntity> showtimeJpaEntities;
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<ShowtimeJpaEntity> showtimes = new ArrayList<>();
 
     @Column(name = "title", nullable = false, length = 255)
     private String title;
@@ -44,9 +44,6 @@ public class EventJpaEntity extends BaseJpaEntity {
     @Column(name = "category", length = 30)
     private EventCategory category;
 
-    @Column(name = "location_name", length = 255)
-    private String locationName;
-
     @Column(name = "start_date")
     private LocalDateTime startDate;
 
@@ -56,5 +53,10 @@ public class EventJpaEntity extends BaseJpaEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
     @Builder.Default
-    private EventStatus status = EventStatus.UPCOMING;
+    private EventStatus status = EventStatus.DRAFT;
+
+    public void addShowtime(ShowtimeJpaEntity showtime) {
+        this.showtimes.add(showtime);
+        showtime.setEvent(this);
+    }
 }

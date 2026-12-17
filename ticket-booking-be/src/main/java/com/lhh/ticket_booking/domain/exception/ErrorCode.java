@@ -12,7 +12,12 @@ public enum ErrorCode {
     UNAUTHENTICATED(1004, "Unauthenticated", HttpStatus.UNAUTHORIZED),
     UNAUTHORIZED(1005, "You do not have permission", HttpStatus.FORBIDDEN),
     EVENT_NOT_FOUND(2001, "Event not found", HttpStatus.NOT_FOUND),
-    INVALID_CATEGORY(1006, "Invalid category",HttpStatus.BAD_REQUEST);
+    INVALID_CATEGORY(1006, "Invalid category",HttpStatus.BAD_REQUEST),
+    FILE_UPLOAD_FAILED(1007, "File upload failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    INVALID_REQUEST(1008, "Invalid request", HttpStatus.BAD_REQUEST),
+    CITY_NOT_FOUND(1009, "User not found", HttpStatus.NOT_FOUND);
+
+
 
     private final int code;
     private final String message;

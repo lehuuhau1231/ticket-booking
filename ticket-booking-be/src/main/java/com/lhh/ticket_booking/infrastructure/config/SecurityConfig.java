@@ -32,7 +32,8 @@ public class SecurityConfig {
             "/v3/api-docs/**",
             "/api/auth/**",
             "/api/events/**",
-            "/api/cities/**"
+            "/api/cities/**",
+            "/api/categories"
     };
 
     private final JwtTokenFilter jwtTokenFilter;

@@ -1,4 +1,4 @@
-import api from "./axios";
+import axiosClient from "./axios";
 
 export const eventApi = {
   getEvents: ({ keyword, city, category, page = 0, size = 12 } = {}) => {
@@ -9,8 +9,9 @@ export const eventApi = {
     params.page = page;
     params.size = size;
 
-    return api.get("/events", { params });
+    return axiosClient.get("/events", { params });
   },
 
-  getEventById: (id) => api.get(`/events/${id}`),
+  getEventById: (id) => axiosClient.get(`/events/${id}`),
+  saveEvent: (formData) => axiosClient.post("/events", formData),
 };

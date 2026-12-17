@@ -1,8 +1,9 @@
 package com.lhh.ticket_booking.application.usecase;
 
-import com.lhh.ticket_booking.application.dto.RegisterUserCommand;
+import com.lhh.ticket_booking.application.dto.command.RegisterUserCommand;
 import com.lhh.ticket_booking.application.port.out.IdGeneratorPort;
 import com.lhh.ticket_booking.application.port.out.PasswordEncoderPort;
+import com.lhh.ticket_booking.application.usecase.user.RegisterUserService;
 import com.lhh.ticket_booking.domain.exception.AppException;
 import com.lhh.ticket_booking.domain.exception.ErrorCode;
 import com.lhh.ticket_booking.domain.model.User;

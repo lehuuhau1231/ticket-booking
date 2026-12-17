@@ -18,6 +18,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -28,7 +29,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(
     name = "bookings",
@@ -38,9 +39,6 @@ import java.util.List;
     }
 )
 public class BookingJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
 
     @Column(name = "booking_code", nullable = false, unique = true, length = 60)
     private String bookingCode;

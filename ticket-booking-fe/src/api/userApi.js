@@ -1,5 +1,5 @@
-import { createAuthApi } from "./axios";
+import axiosClient from "./axios";
 
 export const userApi = {
-  getUser: (token) => createAuthApi(token).get("/user"),
+  getUser: () => axiosClient.get("/user"),
 };

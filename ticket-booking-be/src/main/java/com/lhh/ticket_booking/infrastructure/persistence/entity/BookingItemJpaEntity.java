@@ -12,6 +12,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 
@@ -19,13 +20,10 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(name = "booking_items")
 public class BookingItemJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "booking_id", nullable = false)
@@ -33,7 +31,7 @@ public class BookingItemJpaEntity extends BaseJpaEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "showtime_seat_id", nullable = false)
-    private ShowtimeSeatJpaEntity showtimeSeat;
+    private ShowtimeZoneJpaEntity showtimeSeat;
 
     @Column(name = "price", nullable = false, precision = 12, scale = 2)
     private BigDecimal price;

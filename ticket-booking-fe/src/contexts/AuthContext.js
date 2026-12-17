@@ -14,9 +14,9 @@ export const AuthProvider = ({ children }) => {
 
     const responseResult = loginResponse?.result;
     if (responseResult?.token) {
-      localStorage.setItem("token", loginResponse.result.token);
+      localStorage.setItem("token", responseResult.token);
     }
-    const profile = responseResult?.userResponse || responseResult;
+    const profile = responseResult?.user || responseResult;
     dispatch({ type: "login", payload: profile });
     return loginResponse;
   };
@@ -32,19 +32,14 @@ export const AuthProvider = ({ children }) => {
   };
 
   const getUserFromToken = async () => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      try {
-        const userData = await userApi.getUser(token);
-        dispatch({ type: "login", payload: userData.result });
-      } catch (error) {
-        console.error("Error fetching user data:", error);
-        localStorage.removeItem("token");
-        dispatch({ type: "logout" });
-      } finally {
-        setIsLoading(false);
-      }
-    } else {
+    try {
+      const userData = await userApi.getUser();
+      dispatch({ type: "login", payload: userData.result });
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+      localStorage.removeItem("token");
+      dispatch({ type: "logout" });
+    } finally {
       setIsLoading(false);
     }
   };

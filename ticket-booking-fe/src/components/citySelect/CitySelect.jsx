@@ -4,7 +4,11 @@ import { cityApi } from "../../api/cityApi";
 import { cities as fallbackCities } from "../../data/cities";
 import "./CitySelect.css";
 
-export const CitySelect = ({ value, onChange, placeholder = "Tất cả địa điểm" }) => {
+export const CitySelect = ({
+  value,
+  onChange,
+  placeholder = "Tất cả địa điểm",
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [cityList, setCityList] = useState([]);
@@ -17,7 +21,9 @@ export const CitySelect = ({ value, onChange, placeholder = "Tất cả địa �
         const response = await cityApi.getCities();
         const apiCities = response?.result;
         if (isMounted && Array.isArray(apiCities) && apiCities.length > 0) {
-          setCityList(apiCities.map((c) => ({ value: c.code, label: c.name })));
+          setCityList(
+            apiCities.map((c) => ({ id: c.id, value: c.code, label: c.name })),
+          );
           return;
         }
       } catch (err) {
@@ -50,15 +56,15 @@ export const CitySelect = ({ value, onChange, placeholder = "Tất cả địa �
     };
   }, [isOpen]);
 
-  const selectedCity = cityList.find((c) => c.value === value);
+  const selectedCity = cityList.find((c) => c.id === value);
 
   const filteredCities = cityList.filter((city) =>
-    city.label.toLowerCase().includes(searchTerm.toLowerCase().trim())
+    city.label.toLowerCase().includes(searchTerm.toLowerCase().trim()),
   );
 
-  const handleSelect = (cityValue) => {
+  const handleSelect = (cityId) => {
     if (onChange) {
-      onChange(cityValue);
+      onChange(cityId);
     }
     setIsOpen(false);
     setSearchTerm("");
@@ -124,11 +130,11 @@ export const CitySelect = ({ value, onChange, placeholder = "Tất cả địa �
             {filteredCities.length > 0 ? (
               filteredCities.map((city) => (
                 <div
-                  key={city.value}
+                  key={city.id}
                   className={`city-option-item ${
-                    value === city.value ? "selected" : ""
+                    value === city.id ? "selected" : ""
                   }`}
-                  onClick={() => handleSelect(city.value)}
+                  onClick={() => handleSelect(city.id)}
                 >
                   <span>{city.label}</span>
                 </div>

@@ -1,22 +1,22 @@
 package com.lhh.ticket_booking.presentation.controller;
 
-import com.lhh.ticket_booking.application.dto.EventDetailResult;
-import com.lhh.ticket_booking.application.dto.EventSummaryResult;
-import com.lhh.ticket_booking.application.dto.PageResult;
-import com.lhh.ticket_booking.application.port.in.GetEventDetailUseCase;
-import com.lhh.ticket_booking.application.port.in.GetEventsUseCase;
+import com.lhh.ticket_booking.application.dto.command.createevent.CreateEventCommand;
+import com.lhh.ticket_booking.application.dto.result.EventDetailResult;
+import com.lhh.ticket_booking.application.dto.result.EventSummaryResult;
+import com.lhh.ticket_booking.application.dto.result.PageResult;
+import com.lhh.ticket_booking.application.dto.result.createevent.CreateEventResult;
+import com.lhh.ticket_booking.application.usecase.event.CreateEventUseCase;
+import com.lhh.ticket_booking.application.usecase.event.GetEventDetailUseCase;
+import com.lhh.ticket_booking.application.usecase.event.GetEventsUseCase;
 import com.lhh.ticket_booking.presentation.dto.ApiResponse;
-import com.lhh.ticket_booking.presentation.dto.response.CityResponse;
-import com.lhh.ticket_booking.presentation.dto.response.EventDetailResponse;
-import com.lhh.ticket_booking.presentation.dto.response.ShowtimeResponse;
-import com.lhh.ticket_booking.presentation.mapper.EventMapper;
 
+import com.lhh.ticket_booking.presentation.dto.request.CreateEvent.CreateEventRequest;
+import com.lhh.ticket_booking.presentation.mapper.EventMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 
 @RestController
@@ -26,6 +26,8 @@ public class EventController {
 
     private final GetEventsUseCase getEventsUseCase;
     private final GetEventDetailUseCase getEventDetailUseCase;
+    private final EventMapper eventMapper;
+    private final CreateEventUseCase createEventUseCase;
 
     @GetMapping
     public ApiResponse<PageResult<EventSummaryResult>> getEvents(
@@ -52,6 +54,19 @@ public class EventController {
                 .code(200)
                 .message("Get event detail successfully")
                 .result(result)
+                .build();
+    }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse<CreateEventResult> createEvent(
+            @RequestPart("data") @Valid CreateEventRequest request,
+            @RequestPart("poster") MultipartFile poster) {
+        CreateEventCommand createEventCommand = eventMapper.toCreateEventCommand(request);
+
+        return ApiResponse.<CreateEventResult>builder()
+                .code(201)
+                .message("Create event successfully")
+                .result(createEventUseCase.createEvent(createEventCommand, poster))
                 .build();
     }
 }

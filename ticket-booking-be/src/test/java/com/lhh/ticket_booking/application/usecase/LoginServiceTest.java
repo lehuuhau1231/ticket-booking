@@ -1,9 +1,11 @@
 package com.lhh.ticket_booking.application.usecase;
 
-import com.lhh.ticket_booking.application.dto.LoginCommand;
-import com.lhh.ticket_booking.application.dto.LoginResult;
+import com.lhh.ticket_booking.application.dto.command.LoginCommand;
+import com.lhh.ticket_booking.application.dto.result.LoginResult;
+import com.lhh.ticket_booking.application.dto.result.UserResult;
 import com.lhh.ticket_booking.application.port.out.PasswordEncoderPort;
 import com.lhh.ticket_booking.application.port.out.TokenProviderPort;
+import com.lhh.ticket_booking.application.usecase.user.LoginService;
 import com.lhh.ticket_booking.domain.enums.UserRole;
 import com.lhh.ticket_booking.domain.enums.UserStatus;
 import com.lhh.ticket_booking.domain.exception.AppException;
@@ -83,7 +85,7 @@ class LoginServiceTest {
         when(userRepositoryPort.findByEmail("test@example.com")).thenReturn(Optional.of(mockUser));
         when(passwordEncoderPort.matches("secret123", "encoded_pass")).thenReturn(true);
         when(tokenProviderPort.generateToken(mockUser)).thenReturn("sample_token_xyz");
-        when(userAppMapper.toUserResult(mockUser)).thenReturn(com.lhh.ticket_booking.application.dto.UserResult.builder()
+        when(userAppMapper.toUserResult(mockUser)).thenReturn(UserResult.builder()
                 .id(1L)
                 .email("test@example.com")
                 .role(UserRole.CUSTOMER)

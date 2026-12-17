@@ -9,6 +9,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -18,12 +20,12 @@ import java.time.LocalDateTime;
 public class Showtime {
     private Long id;
     private Long eventId;
-    private Long auditoriumId;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private LocalTime startTime;
+    private LocalTime endTime;
     private BigDecimal basePrice;
+    private String locationName;
     @Builder.Default
     private ShowtimeStatus status = ShowtimeStatus.SCHEDULED;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+
+    private List<TicketType> ticketTypes;
 }

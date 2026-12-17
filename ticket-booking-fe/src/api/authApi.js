@@ -1,6 +1,6 @@
-import api from "./axios";
+import axiosClient from "./axios";
 
 export const authApi = {
-  login: (data) => api.post("/auth/login", data),
-  register: (data) => api.post("/auth/register", data),
+  login: (data) => axiosClient.post("/auth/login", data),
+  register: (data) => axiosClient.post("/auth/register", data),
 };

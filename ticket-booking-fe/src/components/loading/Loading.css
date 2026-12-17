@@ -1,0 +1,4 @@
+.loading {
+  background-color: var(--color-bg);
+  min-height: calc(100vh - 70px);
+}

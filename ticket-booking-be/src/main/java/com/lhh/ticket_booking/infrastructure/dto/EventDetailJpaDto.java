@@ -1,6 +1,6 @@
 package com.lhh.ticket_booking.infrastructure.dto;
 
-import com.lhh.ticket_booking.application.dto.ShowtimeSummaryResult;
+import com.lhh.ticket_booking.application.dto.result.ShowtimeSummaryResult;
 import com.lhh.ticket_booking.domain.enums.EventCategory;
 import com.lhh.ticket_booking.domain.enums.EventStatus;
 import lombok.AllArgsConstructor;

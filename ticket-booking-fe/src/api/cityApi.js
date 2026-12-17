@@ -1,5 +1,5 @@
-import api from "./axios";
+import axiosClient from "./axios";
 
 export const cityApi = {
-  getCities: () => api.get("/cities"),
+  getCities: () => axiosClient.get("/cities"),
 };

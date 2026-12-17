@@ -1,34 +1,23 @@
 import axios from "axios";
 
-const BASE_URL = process.env.REACT_APP_BASE_URL || "http://localhost:8080/ticket-booking/api";
+const BASE_URL =
+  process.env.REACT_APP_BASE_URL || "http://localhost:8080/ticket-booking/api";
 
-const instance = axios.create({
+const axiosClient = axios.create({
   baseURL: BASE_URL,
 });
 
-instance.interceptors.response.use(
-  (response) => response.data,
-  (error) => {
-    return Promise.reject(error?.response?.data || error);
+axiosClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
+  return config;
+});
+
+axiosClient.interceptors.response.use(
+  (response) => response.data,
+  (error) => Promise.reject(error?.response?.data || error),
 );
 
-export const createAuthApi = (token) => {
-  const authInstance = axios.create({
-    baseURL: BASE_URL,
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
-  authInstance.interceptors.response.use(
-    (response) => response.data,
-    (error) => {
-      return Promise.reject(error?.response?.data || error);
-    }
-  );
-
-  return authInstance;
-};
-
-export default instance;
+export default axiosClient;

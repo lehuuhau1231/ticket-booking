@@ -3,6 +3,7 @@ package com.lhh.ticket_booking.presentation.advice;
 import com.lhh.ticket_booking.domain.exception.AppException;
 import com.lhh.ticket_booking.domain.exception.ErrorCode;
 import com.lhh.ticket_booking.presentation.dto.ApiResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -11,11 +12,13 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = RuntimeException.class)
     public ResponseEntity<ApiResponse<Void>> handlingRuntimeException(RuntimeException runtimeException) {
         ErrorCode errorCode = ErrorCode.UNCATEGORIZED_EXCEPTION;
+        log.error("Run time exception: " +  runtimeException);
 
         ApiResponse<Void> apiResponse = ApiResponse.<Void>builder()
                 .code(errorCode.getCode())

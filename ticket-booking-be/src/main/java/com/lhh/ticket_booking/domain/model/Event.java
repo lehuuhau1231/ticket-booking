@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -23,12 +24,8 @@ public class Event {
     private String posterUrl;
     private EventCategory category;
     private Long cityId;
-    private String cityName;
-    private String cityCode;
-    private String locationName;
     private LocalDateTime startDate;
     @Builder.Default
-    private EventStatus status = EventStatus.UPCOMING;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    private EventStatus status = EventStatus.DRAFT;
+    List<Showtime> showtimes;
 }

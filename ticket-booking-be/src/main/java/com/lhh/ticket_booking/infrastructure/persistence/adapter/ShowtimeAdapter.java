@@ -1,6 +1,6 @@
 package com.lhh.ticket_booking.infrastructure.persistence.adapter;
 
-import com.lhh.ticket_booking.application.dto.ShowtimeSummaryResult;
+import com.lhh.ticket_booking.application.dto.result.ShowtimeSummaryResult;
 import com.lhh.ticket_booking.domain.repository.ShowtimeRepositoryPort;
 import com.lhh.ticket_booking.infrastructure.persistence.repository.SpringDataShowtimeRepository;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package com.lhh.ticket_booking.infrastructure.persistence.repository;
 
-import com.lhh.ticket_booking.application.dto.ShowtimeSummaryResult;
+import com.lhh.ticket_booking.application.dto.result.ShowtimeSummaryResult;
 import com.lhh.ticket_booking.infrastructure.persistence.entity.ShowtimeJpaEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -17,10 +17,9 @@ public interface SpringDataShowtimeRepository extends JpaRepository<ShowtimeJpaE
     List<Object[]> findMinPricesByEventIds(@Param("eventIds") Collection<Long> eventIds);
 
     @Query("""
-        SELECT new com.lhh.ticket_booking.application.dto.ShowtimeSummaryResult(st.id, st.startTime, st.endTime,
-        st.basePrice, st.status, a.name)
+        SELECT new com.lhh.ticket_booking.application.dto.result.ShowtimeSummaryResult(st.id, st.startTime, st.endTime,
+        st.basePrice, st.status, st.locationName)
         FROM ShowtimeJpaEntity st
-        JOIN st.auditorium a
         WHERE st.event.id = :eventId
     """)
     List<ShowtimeSummaryResult> findShowtimeByEventId(@Param("eventId") Long eventId);

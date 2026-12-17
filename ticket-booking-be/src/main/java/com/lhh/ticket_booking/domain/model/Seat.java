@@ -1,6 +1,5 @@
 package com.lhh.ticket_booking.domain.model;
 
-import com.lhh.ticket_booking.domain.enums.SeatType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -20,8 +19,6 @@ public class Seat {
     private String seatRow;
     private Integer seatNumber;
     private String seatCode;
-    @Builder.Default
-    private SeatType seatType = SeatType.STANDARD;
     private Integer rowIndex;
     private Integer columnIndex;
     private LocalDateTime createdAt;

@@ -1,6 +1,6 @@
 package com.lhh.ticket_booking.domain.repository;
 
-import com.lhh.ticket_booking.application.dto.ShowtimeSummaryResult;
+import com.lhh.ticket_booking.application.dto.result.ShowtimeSummaryResult;
 
 import java.util.List;
 

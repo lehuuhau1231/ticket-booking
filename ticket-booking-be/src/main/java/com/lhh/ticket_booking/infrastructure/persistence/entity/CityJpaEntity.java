@@ -9,18 +9,16 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(name = "cities")
 public class CityJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;

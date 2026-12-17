@@ -1,9 +1,8 @@
 package com.lhh.ticket_booking.presentation.controller;
 
-import com.lhh.ticket_booking.application.dto.CityResult;
-import com.lhh.ticket_booking.application.port.in.GetCitiesUseCase;
+import com.lhh.ticket_booking.application.dto.result.CityResult;
+import com.lhh.ticket_booking.application.usecase.city.GetCitiesUseCase;
 import com.lhh.ticket_booking.presentation.dto.ApiResponse;
-import com.lhh.ticket_booking.presentation.dto.response.CityResponse;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/cities")

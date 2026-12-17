@@ -13,18 +13,16 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @Table(name = "users")
 public class UserJpaEntity extends BaseJpaEntity {
-
-    @Id
-    private Long id;
 
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
